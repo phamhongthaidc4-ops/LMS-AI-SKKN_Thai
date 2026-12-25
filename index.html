@@ -364,7 +364,7 @@ const LS_KEYS = {
 const GRADE_OPTIONS = ["Khối 10", "Khối 11", "Khối 12"];
 const PERIOD_OPTIONS = ["Thường xuyên", "Giữa HK1", "Cuối HK1", "Giữa HK2", "Cuối HK2", "Thi thử"];
 
-const DEFAULT_APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzI3tbV4usXttVvK-UnmlBKdEOoMq-A20qT2ugegytdx91zsEV9PhzbmBIJNeoJzLdK/exec";
+const DEFAULT_APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzIksEbUVKodH-LBQWmG5YwLufzhPoltwGvVle3xEoVVTaof6ACd843sxjeIQbZyqUz/exec";
 
 function safeLSGet(key, fallback) {
   try {
@@ -2160,7 +2160,7 @@ function loadAllState() {
     AppState.currentPage = "student_portal";
     AppState.exams = [pre.exam];
     AppState.selectedExamId = pre.exam.id;
-    AppState.gsheetsConfig.webAppUrl = pre.webAppUrl || DEFAULT_APPS_SCRIPT_URL;
+    AppState.gsheetsConfig.webAppUrl = (!pre.webAppUrl || pre.webAppUrl === "https://script.google.com/macros/s/AKfycbzI3tbV4usXttVvK-UnmlBKdEOoMq-A20qT2ugegytdx91zsEV9PhzbmBIJNeoJzLdK/exec") ? DEFAULT_APPS_SCRIPT_URL : pre.webAppUrl;
     AppState.submissions = safeLSGet(LS_KEYS.SUBMISSIONS, []);
     AppState.mistakes = safeLSGet(LS_KEYS.MISTAKES, []);
     const prof = safeLSGet(LS_KEYS.PROFILE, {});
